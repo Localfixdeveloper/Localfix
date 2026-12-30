@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#155eef"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>LocalFix</title>
+<style>
+:root{--blue:#155eef;--blue2:#0b43bd;--ink:#14213d;--muted:#78849b;--bg:#f4f7fc;--line:#e7edf6;--white:#fff;--green:#16a36a;--shadow:0 14px 40px rgba(25,55,110,.10)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+#app{height:100dvh;min-height:100svh;max-width:520px;margin:auto;background:#f3f6fc;position:relative;overflow:hidden}
+.screen{display:none;height:100dvh;min-height:100svh;padding:24px 22px 28px;overflow:hidden;animation:appear .24s ease}.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#splash{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(155deg,#1048bd 0%,#155eef 54%,#438ff7 100%);color:white;height:100dvh;min-height:100svh}
+.splash-inner{width:100%;max-width:340px;transform:translateY(1px)}.brand-mark{width:112px;height:112px;border-radius:34px;background:#fff;display:grid;place-items:center;margin:0 auto 38px;box-shadow:0 18px 40px #07358b30;transform:rotate(-5deg)}
+.brand-mark svg{width:68px;height:68px}.brand-name{font-size:38px;letter-spacing:-1.8px;font-weight:850}.splash-tag{opacity:.9;margin-top:17px;font-size:16px}.loader{height:5px;width:190px;border-radius:9px;background:#ffffff40;margin:92px auto 0;overflow:hidden}.loader:after{content:"";display:block;width:40%;height:100%;background:white;border-radius:9px;animation:load 1.25s ease-in-out infinite}@keyframes load{from{transform:translateX(-110%)}to{transform:translateX(380%)}}
+.topline{display:flex;align-items:center;justify-content:space-between;margin:6px 0 30px}.mini-brand{display:flex;align-items:center;gap:9px;font-weight:850;font-size:19px}.mini-logo{width:34px;height:34px;border-radius:11px;background:var(--blue);display:grid;place-items:center;color:white;font-weight:900}.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);font-weight:800;margin:0 0 10px}.heading{font-size:30px;line-height:1.12;letter-spacing:-1px;margin:0 0 10px;font-weight:850}.sub{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 26px}
+.hero{background:linear-gradient(135deg,#1249c7,#287bff);border-radius:26px;color:#fff;padding:25px 22px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:160px;height:160px;border:1px solid #ffffff30;border-radius:50%;right:-55px;top:-55px;box-shadow:0 0 0 24px #ffffff0b,0 0 0 48px #ffffff08}.hero h2{font-size:24px;line-height:1.15;margin:0 0 9px;max-width:245px}.hero p{font-size:13px;opacity:.85;margin:0;max-width:240px}.hero .hero-symbol{position:absolute;right:19px;bottom:16px;font-size:48px;opacity:.9}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 5px 20px #1c3a7007}.btn{width:100%;padding:15px 18px;border-radius:15px;background:var(--blue);color:#fff;font-weight:750;box-shadow:0 8px 18px #155eef2b;transition:.18s}.btn:active{transform:scale(.985)}.btn.secondary{background:#edf3ff;color:var(--blue);box-shadow:none}.btn.white{background:#fff;color:var(--ink);box-shadow:none;border:1px solid var(--line)}.btn.small{width:auto;padding:10px 14px;font-size:13px}.btn:disabled{opacity:.55;cursor:not-allowed}
+.google{display:flex;align-items:center;justify-content:center;gap:12px}.gmark{font-weight:900;font-size:19px;color:#4285f4;background:white;border-radius:50%;width:25px;height:25px;display:grid;place-items:center}
+.role-card{display:flex;align-items:center;gap:15px;padding:17px;border:1.5px solid var(--line);border-radius:18px;background:#fff;width:100%;text-align:left;margin:12px 0;color:var(--ink)}.role-card:focus,.role-card:hover{border-color:var(--blue);background:#f7faff}.role-icon{width:52px;height:52px;border-radius:16px;background:#eaf1ff;display:grid;place-items:center;font-size:25px}.role-card strong{display:block;font-size:15px;margin-bottom:4px}.role-card small{color:var(--muted);font-size:12px}.arrow{margin-left:auto;color:var(--blue);font-size:22px}
+.field{margin:15px 0}.field label{display:block;font-size:12px;font-weight:750;color:#526078;margin:0 0 8px}.field input,.field textarea,.field select{width:100%;border:1px solid #e0e7f1;border-radius:14px;background:#fff;padding:14px 15px;outline:none;color:var(--ink)}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #155eef16}.field textarea{min-height:100px;resize:vertical}.hint{font-size:12px;color:var(--muted);line-height:1.5}.row-between{display:flex;align-items:center;justify-content:space-between;gap:12px}.section-title{font-size:17px;font-weight:820;margin:24px 0 13px}.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.category{background:white;border:1px solid var(--line);border-radius:17px;padding:14px 6px;text-align:center;color:var(--ink)}.category .emoji{font-size:25px;display:block;margin-bottom:8px}.category span:last-child{font-size:11px;font-weight:700}.searchbox{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 15px;display:flex;gap:10px;align-items:center;color:var(--muted);margin:18px 0}.searchbox input{border:0;outline:0;min-width:0;width:100%;color:var(--ink)}.request-item{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;margin:11px 0}.request-item h3{font-size:15px;margin:0 0 6px}.request-item p{font-size:12px;color:var(--muted);margin:4px 0}.status{display:inline-block;background:#eaf2ff;color:var(--blue);font-size:10px;font-weight:800;border-radius:30px;padding:6px 9px}.status.done{background:#e7f8f0;color:#128456}.empty{text-align:center;padding:35px 18px;color:var(--muted)}.empty .empty-icon{font-size:42px;margin-bottom:10px}.empty strong{display:block;color:var(--ink);margin-bottom:6px}.bottom-nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:none;grid-template-columns:repeat(3,1fr);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.bottom-nav.show{display:grid}.nav-btn{background:transparent;color:#929db0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:4px}.nav-btn b{font-size:20px;font-weight:500}.nav-btn.active{color:var(--blue)}.avatar{width:40px;height:40px;border-radius:14px;background:#e8efff;color:var(--blue);display:grid;place-items:center;font-weight:850}.profile-row{display:flex;align-items:center;gap:12px}.toast{position:fixed;z-index:20;bottom:90px;left:50%;transform:translate(-50%,20px);opacity:0;background:#17233d;color:#fff;padding:12px 16px;border-radius:12px;font-size:13px;transition:.2s;pointer-events:none;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.back{background:transparent;color:var(--blue);font-size:14px;font-weight:750;padding:8px 0;margin:0 0 18px}.divider{height:1px;background:var(--line);margin:18px 0}.muted{color:var(--muted)}.hide{display:none!important}
+@media(max-height:740px){#signin .mini-brand{margin-bottom:28px!important}#signin .heading{font-size:27px}#signin .sub{margin-bottom:18px!important}.brand-mark{width:96px;height:96px;margin-bottom:25px}.loader{margin-top:55px}}\n@media(min-width:521px){body{padding:20px 0;background:#e8edf5}#app{height:calc(100dvh - 40px);min-height:calc(100dvh - 40px);border-radius:28px;box-shadow:0 20px 70px #1b37601c}.screen{height:calc(100dvh - 40px);min-height:calc(100dvh - 40px)}.bottom-nav{bottom:20px;border-radius:0 0 28px 28px}}
+
+/* Reliable 3-second screen handoff: works without Firebase or JavaScript. */
+#signin.active{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#signin.active .btn.google,#signin.active>div>.btn.secondary{display:flex!important;visibility:visible!important;opacity:1!important}
+#signin.active .btn.google{align-items:center;justify-content:center}
+#signin.active>div>.btn.secondary{display:block!important}
+#splash{
+  animation: localfixSplashExit 1ms step-end 3s forwards;
+}
+#signin{
+  display:block;
+  visibility:hidden;
+  opacity:1;
+  pointer-events:none;
+  animation: localfixLoginEnter 1ms step-end 3s forwards;
+}
+@keyframes localfixSplashExit{
+  to{visibility:hidden;pointer-events:none}
+}
+@keyframes localfixLoginEnter{
+  to{visibility:visible;pointer-events:auto}
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+<section id="splash" class="screen active">
+ <div class="splash-inner">
+  <div class="brand-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M10 31.5 32 12l22 19.5V53H38V39H26v14H10V31.5Z" fill="#155EEF"/><path d="m24 29 6 6 12-13" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="brand-name">LocalFix</div><div class="splash-tag">Your Local Services, Simplified.</div><div class="loader"></div>
+ </div>
+</section>
+<section id="welcome" class="screen">
+ <div class="topline"><div class="mini-brand"><span class="mini-logo">L</span> LocalFix</div><span class="hint">WELCOME</span></div>
+ <div style="padding-top:8vh"><p class="eyebrow">LOCAL HELP. MADE SIMPLE.</p><h1 class="heading">The right help,<br>right around you.</h1><p class="sub">Find trusted local services or connect with people who need your skills.</p>
+ <div class="hero" style="margin:28px 0 24px"><h2>Make everyday<br>things easier.</h2><p>One simple place for local services.</p><span class="hero-symbol">⌂</span></div>
+ <button class="btn" onclick="go('role')">Get started <span style="float:right">→</span></button>
+ <p class="hint" style="text-align:center;margin-top:17px">By continuing, you agree to use LocalFix responsibly.</p></div>
+</section>
+<section id="role" class="screen">
+ <button class="back" onclick="go('welcome')">← Back</button><p class="eyebrow">LET'S SET YOU UP</p><h1 class="heading">How will you use<br>LocalFix?</h1><p class="sub">Choose one to continue. You can update your profile later.</p>
+ <button class="role-card" onclick="chooseRole('customer')"><span class="role-icon">🧑‍💼</span><span><strong>I need a service</strong><small>Find help for a task near you</small></span><span class="arrow">›</span></button>
+ <button class="role-card" onclick="chooseRole('provider')"><span class="role-icon">🧰</span><span><strong>I provide services</strong><small>Show your skills and receive requests</small></span><span class="arrow">›</span></button>
+ <div class="panel"><p class="hint" style="margin:0">You can explore the app in preview mode without signing in. Firebase sign-in needs your project settings and authorized domain.</p></div>
+</section>
+<section id="signin" class="screen">
+ <div style="height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 0 8px">
+  <div class="mini-brand" style="margin-bottom:clamp(28px,7vh,62px)"><span class="mini-logo">L</span> LocalFix</div>
+  <p class="eyebrow">WELCOME BACK</p><h1 class="heading">Sign in to<br>LocalFix.</h1>
+  <p class="sub" style="font-size:16px;margin-bottom:clamp(18px,4vh,32px)">Choose how you want to continue.</p>
+  <button class="btn google" onclick="googleSignIn()"><span class="gmark">G</span> Continue with Google</button>
+  <button class="btn secondary" style="margin-top:12px;padding:17px 18px;background:#edf3ff;color:#155eef;box-shadow:none" onclick="showEmailLogin()">Sign in with email</button>
+  <div id="emailLogin" class="panel hide" style="margin-top:18px">
+   <div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+   <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password"></div>
+   <button class="btn" onclick="emailSignIn()">Continue with email</button>
+   <p class="hint" style="margin:12px 0 0">Use an email and password account enabled in Firebase Authentication.</p>
+  </div>
+ </div>
+</section>
+<section id="profile" class="screen">
+ <button class="back" onclick="go('signin')">← Back</button><p class="eyebrow">YOUR PROFILE</p><h1 class="heading">A few details<br>about you.</h1><p class="sub">This helps LocalFix personalize your experience.</p>
+ <div class="field"><label>Full name</label><input id="fullName" placeholder="Enter your name" autocomplete="name"></div>
+ <div class="field"><label>Mobile number</label><input id="phone" type="tel" placeholder="Enter mobile number"></div>
+ <div class="field"><label>City / area</label><input id="area" placeholder="Your area or city"></div>
+ <button class="btn" onclick="saveProfile()">Continue</button>
+</section>
+<section id="home" class="screen">
+ <div class="topline"><div><div class="hint">GOOD TO SEE YOU</div><div class="mini-brand" id="helloName">Hello there 👋</div></div><div class="avatar" id="homeAvatar">U</div></div>
+ <div class="hero"><h2 id="heroTitle">What do you<br>need fixed today?</h2><p>Get started with a local service request.</p><span class="hero-symbol">✦</span></div>
+ <div class="searchbox"><span>⌕</span><input id="categorySearch" placeholder="Search a service" oninput="filterCategories()"></div>
+ <div class="row-between"><div class="section-title" style="margin:8px 0 13px">Explore services</div><span class="hint">Choose a category</span></div>
+ <div class="category-grid" id="categoryGrid">
+  <button class="category" data-name="Electrician" onclick="newRequest('Electrician')"><span class="emoji">💡</span><span>Electrician</span></button>
+  <button class="category" data-name="Plumbing" onclick="newRequest('Plumbing')"><span class="emoji">🔧</span><span>Plumbing</span></button>
+  <button class="category" data-name="Cleaning" onclick="newRequest('Cleaning')"><span class="emoji">🧹</span><span>Cleaning</span></button>
+  <button class="category" data-name="Carpentry" onclick="newRequest('Carpentry')"><span class="emoji">🪚</span><span>Carpentry</span></button>
+  <button class="category" data-name="Painting" onclick="newRequest('Painting')"><span class="emoji">🎨</span><span>Painting</span></button>
+  <button class="category" data-name="Appliance repair" onclick="newRequest('Appliance repair')"><span class="emoji">🛠️</span><span>Appliance</span></button>
+ </div>
+ <div class="panel" style="margin-top:20px"><div class="row-between"><div><strong>Need something else?</strong><p class="hint" style="margin:5px 0 0">Tell us what you need.</p></div><button class="btn small" onclick="newRequest('Other')">Request</button></div></div>
+</section>
+<section id="request" class="screen">
+ <button class="back" onclick="go('home')">← Back to home</button><p class="eyebrow">NEW SERVICE REQUEST</p><h1 class="heading">Tell us what<br>you need.</h1><p class="sub">Add a few details so the right service provider can understand your request.</p>
+ <div class="field"><label>Service category</label><select id="reqCategory"><option>Electrician</option><option>Plumbing</option><option>Cleaning</option><option>Carpentry</option><option>Painting</option><option>Appliance repair</option><option>Other</option></select></div>
+ <div class="field"><label>What is the task?</label><textarea id="reqDetails" placeholder="Briefly describe the work you need..."></textarea></div>
+ <div class="field"><label>Service location</label><input id="reqLocation" placeholder="Area, landmark or locality"></div>
+ <button class="btn" onclick="submitRequest()">Submit request</button><p class="hint" style="margin-top:12px">Please do not include passwords or other private information.</p>
+</section>
+<section id="requests" class="screen">
+ <div class="topline"><div><p class="eyebrow" style="margin-bottom:5px">YOUR ACTIVITY</p><h1 class="heading" style="font-size:27px;margin:0">My requests</h1></div><div class="avatar">▤</div></div>
+ <div id="requestList"><div class="empty"><div class="empty-icon">📋</div><strong>No requests yet</strong><span class="hint">Your submitted service requests will appear here.</span></div></div>
+ <button class="btn" onclick="go('home')">Find a service</button>
+</section>
+<section id="provider" class="screen">
+ <div class="topline"><div><p class="eyebrow" style="margin-bottom:5px">PROVIDER SPACE</p><h1 class="heading" style="font-size:27px;margin:0">Your services</h1></div><div class="avatar">🧰</div></div>
+ <div class="hero"><h2>Grow your local<br>service profile.</h2><p>Keep your details clear so customers can find you.</p><span class="hero-symbol">✧</span></div>
+ <div class="panel"><div class="row-between"><strong>Provider profile</strong><span class="status">SETUP</span></div><p class="hint">Your provider profile is saved locally until the required Firebase collections and provider discovery workflow are configured.</p><button class="btn secondary" onclick="go('account')">Complete my profile</button></div>
+ <div class="empty"><div class="empty-icon">🧑‍🔧</div><strong>New requests will appear here</strong><span class="hint">The live provider matching and request assignment feature still needs to be configured.</span></div>
+</section>
+<section id="account" class="screen">
+ <div class="topline"><div><p class="eyebrow" style="margin-bottom:5px">SETTINGS</p><h1 class="heading" style="font-size:27px;margin:0">Account</h1></div><div class="avatar">⚙</div></div>
+ <div class="panel"><div class="profile-row"><div class="avatar" id="accountAvatar">U</div><div><strong id="accountName">LocalFix user</strong><div class="hint" id="accountRole">Preview account</div></div></div><div class="divider"></div><div class="hint" id="accountEmail">Not signed in</div></div>
+ <div class="panel"><div class="row-between"><strong>App information</strong><span class="hint">LocalFix</span></div><p class="hint">LocalFix helps customers describe service needs and helps providers build a local service profile.</p></div>
+ <button class="btn secondary" onclick="editProfile()">Edit profile</button>
+ <button class="btn white" style="margin-top:10px" onclick="signOutLocal()">Sign out / reset preview</button>
+</section>
+<nav class="bottom-nav" id="bottomNav">
+ <button class="nav-btn active" data-screen="home" onclick="go('home')"><b>⌂</b>Home</button>
+ <button class="nav-btn" data-screen="requests" onclick="go('requests')"><b>▤</b>Requests</button>
+ <button class="nav-btn" data-screen="account" onclick="go('account')"><b>◉</b>Account</button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+/* Direct fallback timer. CSS above also guarantees the 3-second transition. */
+window.setTimeout(function () {
+  var splash = document.getElementById("splash");
+  var login = document.getElementById("signin");
+  if (splash && login) {
+    splash.classList.remove("active");
+    login.classList.add("active");
+    splash.style.display = "none";
+    splash.style.visibility = "hidden";
+    login.style.display = "block";
+    login.style.visibility = "visible";
+    login.style.opacity = "1";
+    login.style.pointerEvents = "auto";
+    document.getElementById("bottomNav")?.classList.remove("show");
+    window.scrollTo(0, 0);
+  }
+}, 3000);
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, addDoc, collection, serverTimestamp, query, where, getDocs, orderBy } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey:"AIzaSyBkQIb_Q4_lRbZqOKuYMSI7eEf3nSDHWqs",
+ authDomain:"localfix-220310.firebaseapp.com",
+ projectId:"localfix-220310",
+ storageBucket:"localfix-220310.firebasestorage.app",
+ messagingSenderId:"105311598699",
+ appId:"1:105311598699:web:c43457a72cb0621a46d92e",
+ measurementId:"G-F3TVCY4R2X"
+};
+let app,auth,db,fbReady=false,user=null,role="customer",preview=false,profile={name:"",phone:"",area:""},requests=[];
+try{app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);fbReady=true;onAuthStateChanged(auth,async u=>{if(u){user=u;preview=false;profile.name=profile.name||u.displayName||"";updateAccount();await loadProfile();} });getRedirectResult(auth).catch(()=>{});}catch(e){console.warn("Firebase initialization:",e);}
+
+const $=id=>document.getElementById(id);
+window.go=function(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");const show=["home","requests","account","provider"].includes(id)&& (preview||user);$("bottomNav").classList.toggle("show",show);document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));window.scrollTo(0,0);};
+window.chooseRole=function(r){role=r;go("signin")};
+window.previewMode=function(){preview=true;user=null;profile={name:"Guest",phone:"",area:""};updateAccount();go("profile");toast("Preview mode: data stays on this device until refreshed.")};
+window.googleSignIn=async function(){if(!fbReady){toast("Firebase is not configured. Use preview mode for now.");return;}const provider=new GoogleAuthProvider();try{const result=await signInWithPopup(auth,provider);user=result.user;profile.name=user.displayName||"";go("profile");}catch(e){if(e.code==="auth/popup-blocked"||e.code==="auth/popup-closed-by-user"){try{await signInWithRedirect(auth,provider);}catch(err){toast(err.message);}}else toast(e.message||"Sign-in could not start.");}};
+window.showEmailLogin=function(){$("emailLogin").classList.toggle("hide");if(!$("emailLogin").classList.contains("hide"))$("loginEmail").focus();};
+window.emailSignIn=async function(){if(!fbReady){toast("Firebase is not configured yet.");return;}const email=$("loginEmail").value.trim(),password=$("loginPassword").value;if(!email||!password){toast("Enter your email and password.");return;}try{const {signInWithEmailAndPassword}=await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js");const result=await signInWithEmailAndPassword(auth,email,password);user=result.user;profile.name=user.displayName||"";await loadProfile();}catch(e){toast(e.code==="auth/user-not-found"?"No account found. Create an email/password account in Firebase first.":e.code==="auth/wrong-password"||e.code==="auth/invalid-credential"?"Email or password is incorrect.":e.message||"Email sign-in failed.");}};
+window.saveProfile=async function(){const name=$("fullName").value.trim(),phone=$("phone").value.trim(),area=$("area").value.trim();if(!name||!phone||!area){toast("Please fill in all profile details.");return;}profile={name,phone,area};if(user&&db){try{await setDoc(doc(db,"users",user.uid),{...profile,role,updatedAt:serverTimestamp()},{merge:true});}catch(e){toast("Profile saved for this session. Check Firestore rules.");}}updateAccount();if(role==="provider")go("provider");else go("home");};
+window.newRequest=function(cat){$("reqCategory").value=cat;go("request")};
+window.submitRequest=async function(){const category=$("reqCategory").value,details=$("reqDetails").value.trim(),location=$("reqLocation").value.trim();if(!details||!location){toast("Add task details and location.");return;}const item={category,details,location,status:"Submitted",createdAt:new Date().toISOString()};requests.unshift(item);if(user&&db){try{await addDoc(collection(db,"serviceRequests"),{...item,customerId:user.uid,customerName:profile.name,createdAt:serverTimestamp()});}catch(e){toast("Request added to this session; Firestore save needs setup.");}}$("reqDetails").value="";$("reqLocation").value="";renderRequests();toast("Your request has been added.");go("requests");};
+window.filterCategories=function(){const term=$("categorySearch").value.toLowerCase();document.querySelectorAll(".category").forEach(c=>c.classList.toggle("hide",!c.dataset.name.toLowerCase().includes(term)));};
+window.editProfile=function(){$("fullName").value=profile.name||"";$("phone").value=profile.phone||"";$("area").value=profile.area||"";go("profile")};
+window.signOutLocal=async function(){if(user&&auth){try{await signOut(auth)}catch(e){}}user=null;preview=false;profile={name:"",phone:"",area:""};requests=[];$("fullName").value="";$("phone").value="";$("area").value="";go("welcome")};
+function updateAccount(){const n=profile.name||user?.displayName||"LocalFix user";$("helloName").textContent="Hello, "+n.split(" ")[0]+" 👋";$("homeAvatar").textContent=n[0]?.toUpperCase()||"U";$("accountAvatar").textContent=n[0]?.toUpperCase()||"U";$("accountName").textContent=n;$("accountRole").textContent=(role==="provider"?"Service provider":"Customer")+(preview?" · Preview mode":"");$("accountEmail").textContent=user?.email||"Preview mode · Not signed in";$("heroTitle").innerHTML=role==="provider"?"Build your local<br>service profile.":"What do you<br>need fixed today?";}
+async function loadProfile(){if(!user||!db)return;try{const snap=await (await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js")).getDoc(doc(db,"users",user.uid));if(snap.exists()){profile={...profile,...snap.data()};role=profile.role||role;$("fullName").value=profile.name||"";$("phone").value=profile.phone||"";$("area").value=profile.area||"";}updateAccount();if(profile.name&&profile.area){go(role==="provider"?"provider":"home")}else go("profile");}catch(e){go("profile");}}
+function renderRequests(){const root=$("requestList");if(!requests.length){root.innerHTML='<div class="empty"><div class="empty-icon">📋</div><strong>No requests yet</strong><span class="hint">Your submitted service requests will appear here.</span></div>';return;}root.innerHTML=requests.map(r=>`<article class="request-item"><div class="row-between"><h3>${escapeHtml(r.category)}</h3><span class="status">${escapeHtml(r.status)}</span></div><p>${escapeHtml(r.details)}</p><p>⌖ ${escapeHtml(r.location)}</p></article>`).join("");}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+let toastTimer;function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600);}
+/* Splash-to-login timing is handled by the independent script above. */
+</script>
+</body>
+</html>
